@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
+{% load static %}
 
     <!-- Showcase -->
     <section id="showcase-inner" class="py-5 text-white">
@@ -35,8 +36,7 @@
             <p class="lead mb-4">
               Food Agent brings together restaurant discovery, curated recommendations, and neighborhood favorites in one place.
             </p>
-            {% comment %}  {% endcomment %}
-            <img src="assets/img/about.jpg" alt="Restaurant discovery" class="img-fluid mb-4" />
+            <img src={% static "img/about.jpg" %} alt="Restaurant discovery" class="img-fluid mb-4" />
             <p class="mb-0">
               Whether you are looking for a casual bite, a fine dining experience, or a quick delivery option, Food Agent makes it easy to browse restaurants by district, cuisine, price, and availability.
             </p>
