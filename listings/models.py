@@ -1,18 +1,25 @@
 from django.db import models
 from datetime import time
 from chefs.models import Chef
+from . choices import district_choices, cuisine_choices
+from taggit.managers import TaggableManager
 
 # Create your models here.
+class Menu(models.Model):
+    food = models.CharField(max_length=200)
+    
+    def __str__(self):
+        return self.food
 
 class Listing(models.Model):
     chef = models.ForeignKey(Chef, on_delete=models.DO_NOTHING)
     title = models.CharField(max_length=200)
     address = models.CharField(max_length=200)
-    district = models.CharField(max_length=50)
-    cuisine_choices=models.CharField(max_length=50)
+    district = models.CharField(max_length=50, choices=district_choices.items(), default="")
+    cuisine_choices=models.CharField(max_length=50, choices=cuisine_choices.items(), default="")
     description=models.TextField(blank=True)
-    sepcialty=models.CharField(max_length=50)
-    room_type=models.CharField(max_length=50)
+    specialty=models.ManyToManyField(Menu, blank=True)
+    room_type=TaggableManager(verbose_name="Rooms", blank=True)
     has_wifi=models.BooleanField(default=True)
     has_delivery=models.BooleanField(default=False)
     rating=models.FloatField(default=0.0)

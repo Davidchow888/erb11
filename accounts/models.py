@@ -1,0 +1,13 @@
+from django.db import models
+from listings.choices import position_choices
+
+# Create your models here.
+class Staff(models.Model):
+    name = models.CharField(max_length=200)
+    portrait =models.ImageField(upload_to="photos/%Y/%m/%d/")
+    phone = models.CharField(max_length=20)
+    email=models.CharField(max_length=50)
+    position=models.CharField(max_length=100, choices=position_choices.items(),default="")
+    hire_date=models.DateTimeField(auto_now_add=True)
+    is_propmo=models.BooleanField(default=False)
+    bio=models.TextField(blank=True)
